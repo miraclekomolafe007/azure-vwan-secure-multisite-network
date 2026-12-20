@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars and fill in. Never commit terraform.tfvars.
+subscription_id        = "00000000-0000-0000-0000-000000000000"
+admin_source_ip        = "203.0.113.5"
+alert_email            = "you@example.com"
+router_ssh_public_key  = "ssh-rsa AAAA... your-key"
+router_admin_username  = "router-admin"
+branch_admin_username  = "branch-admin"
+linux_admin_username   = "linux-admin"
+windows_admin_username = "win-admin"
+# Passwords: pass at run time, for example
+#   export TF_VAR_branch_admin_password=... TF_VAR_linux_admin_password=... TF_VAR_windows_admin_password=...
