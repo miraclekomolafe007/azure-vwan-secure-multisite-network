@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and fill in. Never commit terraform.tfvars.
+subscription_id  = "00000000-0000-0000-0000-000000000000"
+tenant_id        = "00000000-0000-0000-0000-000000000000"
+p2s_gateway_guid = "<32 hex characters from the P2S gateway name>"
+vpn_gateway_guid = "<32 hex characters from the S2S gateway name>"
+branch_public_ip = "203.0.113.10"
+aws_tunnel1_ip   = "203.0.113.20"
+aws_tunnel2_ip   = "203.0.113.21"

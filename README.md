@@ -154,7 +154,7 @@ Start at the [document register](docs/README.md). It holds the charter, high-lev
 
 - `diagrams/` architecture and traffic-flow GIF
 - `docs/` enterprise-style documentation
-- `code/` router configs and Terraform (added after the build is finished)
+- `code/` router configs and Terraform (Azure hub export; the edge resource group and AWS follow)
 - `validation/` test results
 - `evidence/` redacted screenshots
 
