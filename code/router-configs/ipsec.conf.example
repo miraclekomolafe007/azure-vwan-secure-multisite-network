@@ -1,0 +1,29 @@
+# /etc/ipsec.conf on Router-VM. Placeholders only. Real values stay on the router.
+config setup
+    charondebug="ike 1, knl 1, cfg 0"
+
+conn %default
+    keyexchange=ikev2
+    type=tunnel
+    authby=secret
+    dpddelay=30s
+    dpdaction=restart
+    ike=aes256-sha256-modp2048!
+    esp=aes256-sha256-modp2048!
+    ikelifetime=28800s
+    lifetime=27000s
+    auto=start
+    left=%defaultroute
+    leftid=BRANCH_PUBLIC_IP
+    leftsubnet=0.0.0.0/0
+    rightsubnet=0.0.0.0/0
+
+conn hub-inst0
+    right=HUB_INSTANCE0_PUBLIC_IP
+    rightid=HUB_INSTANCE0_PUBLIC_IP
+    mark=41
+
+conn hub-inst1
+    right=HUB_INSTANCE1_PUBLIC_IP
+    rightid=HUB_INSTANCE1_PUBLIC_IP
+    mark=42

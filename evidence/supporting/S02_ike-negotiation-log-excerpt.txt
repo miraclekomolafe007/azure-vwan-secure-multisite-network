@@ -1,0 +1,26 @@
+# Excerpt from the Router-VM's strongSwan journal and terminal output (times UTC)
+# Public IPs are replaced with placeholders. The very long 'configured proposals' lines are omitted:
+# strongSwan's configured IKE list started at MODP_2048 (MODP_3072, 4096, 6144, 8192, 2048) and had no MODP_1024.
+
+## 2026-12-17 01:09  Hub starts IKE; router rejects it (default IPsec policy)
+Dec 17 01:09:26 Router-VM ipsec[5225]: 16[IKE] <hub-instance0-public-ip> is initiating an IKE_SA
+Dec 17 01:09:26 Router-VM ipsec[5225]: 16[IKE] local host is behind NAT, sending keep alives
+Dec 17 01:09:26 Router-VM ipsec[5225]: 16[IKE] received proposals unacceptable
+Dec 17 01:09:26 Router-VM ipsec[5225]: 16[ENC] generating IKE_SA_INIT response 0 [ N(NO_PROP) ]
+Dec 17 01:09:26 Router-VM ipsec[5225]: 15[IKE] <hub-instance0-public-ip> is initiating an IKE_SA
+Dec 17 01:09:26 Router-VM ipsec[5225]: 15[IKE] local host is behind NAT, sending keep alives
+Dec 17 01:09:26 Router-VM ipsec[5225]: 15[IKE] received proposals unacceptable
+Dec 17 01:09:26 Router-VM ipsec[5225]: 15[ENC] generating IKE_SA_INIT response 0 [ N(NO_PROP) ]
+
+## 2026-12-17 01:13  What the hub offered (every proposal uses MODP_1024)
+Dec 17 01:13:33 Router-VM ipsec[5374]: 10[CFG] received proposals: IKE:AES_CBC_256/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024, IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_1024, IKE:AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024, IKE:AES_CBC_128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_1024, IKE:3DES_CBC/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024, IKE:3DES_CBC/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_1024
+
+## 2026-12-17 01:32  After the custom policy: proposal accepted, then authentication fails
+Dec 17 01:32:25 Router-VM charon[5530]: 14[CFG] received proposals: IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+Dec 17 01:32:25 Router-VM charon[5530]: 14[CFG] configured proposals: IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+Dec 17 01:32:25 Router-VM charon[5530]: 09[ENC] generating IKE_AUTH response 1 [ N(AUTH_FAILED) ]
+selected proposal: IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+authentication of '<router-public-ip>' (myself) with pre-shared key
+parsed IKE_AUTH response 1 [ N(AUTH_FAILED) ]
+received AUTHENTICATION_FAILED notify error
+establishing connection 'hub-inst0' failed

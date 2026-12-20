@@ -1,0 +1,16 @@
+#!/bin/bash
+[ "$(id -u)" -eq 0 ] || { echo "Run as root: sudo $0"; exit 1; }
+# /usr/local/sbin/branch-vti.sh. Run after every reboot, then restart strongSwan.
+# HUB_BGP_IP_0 is the hub gateway's default BGP address for Instance0 (10.10.0.13 in this build).
+# HUB_BGP_IP_1 is the one for Instance1 (10.10.0.12 in this build).
+ip addr add 10.20.255.1/32 dev lo 2>/dev/null
+ip tunnel add vti41 local 10.20.0.4 remote HUB_INSTANCE0_PUBLIC_IP mode vti key 41 2>/dev/null
+ip link set vti41 up
+sysctl -w net.ipv4.conf.vti41.disable_policy=1
+sysctl -w net.ipv4.conf.vti41.rp_filter=2
+ip route replace HUB_BGP_IP_0/32 dev vti41
+ip tunnel add vti42 local 10.20.0.4 remote HUB_INSTANCE1_PUBLIC_IP mode vti key 42 2>/dev/null
+ip link set vti42 up
+sysctl -w net.ipv4.conf.vti42.disable_policy=1
+sysctl -w net.ipv4.conf.vti42.rp_filter=2
+ip route replace HUB_BGP_IP_1/32 dev vti42

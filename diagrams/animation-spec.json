@@ -1,0 +1,938 @@
+{
+ "caption_height": 96,
+ "frame_ms": 80,
+ "speed": 19,
+ "dwell": 4,
+ "end_hold": 14,
+ "actors": {
+  "HQ": [
+   111,
+   66,
+   193
+  ],
+  "Branch": [
+   0,
+   150,
+   150
+  ],
+  "Remote user": [
+   214,
+   40,
+   140
+  ]
+ },
+ "legend_extra": true,
+ "colors": {
+  "blue": [
+   65,
+   113,
+   156
+  ],
+  "orange": [
+   237,
+   125,
+   49
+  ],
+  "yellow": [
+   224,
+   169,
+   0
+  ]
+ },
+ "steps": [
+  {
+   "text": "Secured hub with routing intent: every path goes through the Azure Firewall. HQ and Branch reach every network; the remote user reaches Spoke 2, HQ and Branch only.",
+   "static": 24
+  },
+  {
+   "text": "HQ and Branch to Spoke 1: gateway, then the Azure Firewall, then the spoke.",
+   "tracks": [
+    {
+     "actor": "HQ",
+     "end": "ok",
+     "path": [
+      {
+       "route": "hq_to_fw"
+      },
+      {
+       "route": "fw_to_s1"
+      }
+     ]
+    },
+    {
+     "actor": "Branch",
+     "end": "ok",
+     "path": [
+      {
+       "route": "br_to_fw"
+      },
+      {
+       "route": "fw_to_s1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "HQ and Branch to Spoke 2: same path, same firewall.",
+   "tracks": [
+    {
+     "actor": "HQ",
+     "end": "ok",
+     "path": [
+      {
+       "route": "hq_to_fw"
+      },
+      {
+       "route": "fw_to_s2"
+      }
+     ]
+    },
+    {
+     "actor": "Branch",
+     "end": "ok",
+     "path": [
+      {
+       "route": "br_to_fw"
+      },
+      {
+       "route": "fw_to_s2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "HQ and Branch to AWS: into the firewall first, then back out of the VPN gateway to the AWS tunnel.",
+   "tracks": [
+    {
+     "actor": "HQ",
+     "end": "ok",
+     "path": [
+      {
+       "route": "hq_to_fw"
+      },
+      {
+       "route": "fw_to_vpn_gw"
+      },
+      {
+       "route": "out_to_aws"
+      }
+     ]
+    },
+    {
+     "actor": "Branch",
+     "end": "ok",
+     "path": [
+      {
+       "route": "br_to_fw"
+      },
+      {
+       "route": "fw_to_vpn_gw"
+      },
+      {
+       "route": "out_to_aws"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "HQ and Branch to each other: each goes into the firewall, then out of the other gateway.",
+   "tracks": [
+    {
+     "actor": "HQ",
+     "end": "ok",
+     "path": [
+      {
+       "route": "hq_to_fw"
+      },
+      {
+       "route": "fw_to_vpn_gw"
+      },
+      {
+       "route": "out_to_br"
+      }
+     ]
+    },
+    {
+     "actor": "Branch",
+     "end": "ok",
+     "path": [
+      {
+       "route": "br_to_fw"
+      },
+      {
+       "route": "fw_to_er_gw"
+      },
+      {
+       "route": "out_to_hq"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Remote user to Spoke 2: P2S tunnel, P2S VPN gateway, firewall, then the app server.",
+   "tracks": [
+    {
+     "actor": "Remote user",
+     "end": "ok",
+     "path": [
+      {
+       "route": "ru_to_fw"
+      },
+      {
+       "route": "fw_to_s2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Remote user to HQ and Branch: into the firewall, then out through the ExpressRoute gateway or the VPN gateway.",
+   "tracks": [
+    {
+     "actor": "Remote user",
+     "end": "ok",
+     "path": [
+      {
+       "route": "ru_to_fw"
+      },
+      {
+       "route": "fw_to_er_gw"
+      },
+      {
+       "route": "out_to_hq"
+      }
+     ]
+    },
+    {
+     "actor": "Remote user",
+     "end": "ok",
+     "path": [
+      {
+       "route": "ru_to_fw"
+      },
+      {
+       "route": "fw_to_vpn_gw"
+      },
+      {
+       "route": "out_to_br"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Remote user to Spoke 1 is blocked: the firewall policy denies the P2S pool.",
+   "tracks": [
+    {
+     "actor": "Remote user",
+     "end": "bad",
+     "path": [
+      {
+       "route": "ru_to_fw"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Remote user to AWS is blocked at the firewall too. Nothing reaches the AWS tunnel.",
+   "tracks": [
+    {
+     "actor": "Remote user",
+     "end": "bad",
+     "path": [
+      {
+       "route": "ru_to_fw"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "_comment": "Lab 3 v5 (HQ label updated to ECR). Pixels on diagram.png (1212x804).",
+ "base": "../lab3_final_diagram_v5.png",
+ "output": "lab3_architecture_traffic_flow_v5.gif",
+ "curves": {
+  "C_S1": {
+   "points": [
+    [
+     164,
+     252
+    ],
+    [
+     195,
+     255
+    ],
+    [
+     212,
+     262
+    ],
+    [
+     225,
+     270
+    ],
+    [
+     245,
+     290
+    ],
+    [
+     265,
+     320
+    ],
+    [
+     285,
+     355
+    ],
+    [
+     305,
+     380
+    ],
+    [
+     322,
+     394
+    ],
+    [
+     330,
+     401
+    ]
+   ],
+   "snap": "blue"
+  },
+  "C_S2": {
+   "points": [
+    [
+     164,
+     492
+    ],
+    [
+     205,
+     490
+    ],
+    [
+     227,
+     481
+    ],
+    [
+     241,
+     470
+    ],
+    [
+     242,
+     440
+    ],
+    [
+     245,
+     420
+    ],
+    [
+     262,
+     410
+    ],
+    [
+     285,
+     406
+    ],
+    [
+     310,
+     404
+    ],
+    [
+     329,
+     404
+    ]
+   ],
+   "snap": "blue"
+  },
+  "C_VPN": {
+   "points": [
+    [
+     500,
+     380
+    ],
+    [
+     470,
+     382
+    ],
+    [
+     440,
+     392
+    ],
+    [
+     410,
+     399
+    ],
+    [
+     386,
+     402
+    ]
+   ],
+   "snap": "blue"
+  },
+  "C_ER": {
+   "points": [
+    [
+     500,
+     243
+    ],
+    [
+     470,
+     257
+    ],
+    [
+     452,
+     290
+    ],
+    [
+     440,
+     330
+    ],
+    [
+     425,
+     365
+    ],
+    [
+     410,
+     385
+    ],
+    [
+     392,
+     398
+    ],
+    [
+     385,
+     402
+    ]
+   ],
+   "snap": "blue"
+  },
+  "C_P2SFW": {
+   "points": [
+    [
+     500,
+     522
+    ],
+    [
+     462,
+     512
+    ],
+    [
+     443,
+     498
+    ],
+    [
+     437,
+     470
+    ],
+    [
+     436,
+     440
+    ],
+    [
+     430,
+     420
+    ],
+    [
+     415,
+     411
+    ],
+    [
+     390,
+     406
+    ],
+    [
+     384,
+     404
+    ]
+   ],
+   "snap": "blue"
+  },
+  "S2S_BR": {
+   "points": [
+    [
+     611,
+     380
+    ],
+    [
+     660,
+     381
+    ],
+    [
+     720,
+     385
+    ],
+    [
+     785,
+     392
+    ],
+    [
+     865,
+     396
+    ],
+    [
+     912,
+     397
+    ]
+   ],
+   "snap": "blue"
+  },
+  "S2S_AWS": {
+   "points": [
+    [
+     611,
+     380
+    ],
+    [
+     660,
+     392
+    ],
+    [
+     735,
+     420
+    ],
+    [
+     785,
+     445
+    ],
+    [
+     815,
+     470
+    ],
+    [
+     827,
+     490
+    ],
+    [
+     834,
+     525
+    ],
+    [
+     831,
+     555
+    ],
+    [
+     840,
+     570
+    ],
+    [
+     860,
+     577
+    ],
+    [
+     895,
+     579
+    ],
+    [
+     922,
+     586
+    ]
+   ],
+   "snap": "orange"
+  },
+  "P2S": {
+   "points": [
+    [
+     610,
+     522
+    ],
+    [
+     660,
+     526
+    ],
+    [
+     692,
+     542
+    ],
+    [
+     704,
+     570
+    ],
+    [
+     705,
+     610
+    ],
+    [
+     705,
+     640
+    ],
+    [
+     710,
+     662
+    ],
+    [
+     740,
+     666
+    ],
+    [
+     785,
+     670
+    ],
+    [
+     805,
+     677
+    ],
+    [
+     808,
+     688
+    ]
+   ],
+   "snap": "yellow"
+  },
+  "HQ_ER": {
+   "points": [
+    [
+     903,
+     221
+    ],
+    [
+     770,
+     221
+    ],
+    [
+     720,
+     221
+    ],
+    [
+     612,
+     221
+    ]
+   ],
+   "smooth": false
+  }
+ },
+ "boxes": {
+  "hq": [
+   899,
+   171,
+   1090,
+   268
+  ],
+  "br": [
+   897,
+   356,
+   1105,
+   451
+  ],
+  "aws": [
+   898,
+   546,
+   1105,
+   642
+  ],
+  "ru": [
+   727,
+   678,
+   975,
+   772
+  ],
+  "s1": [
+   66,
+   164,
+   212,
+   342
+  ],
+  "s2": [
+   66,
+   403,
+   212,
+   597
+  ],
+  "fw": [
+   291,
+   357,
+   419,
+   482
+  ],
+  "hub": [
+   291,
+   132,
+   419,
+   260
+  ],
+  "er": [
+   500,
+   180,
+   611,
+   309
+  ],
+  "s2s": [
+   500,
+   322,
+   611,
+   453
+  ],
+  "p2s": [
+   500,
+   467,
+   611,
+   581
+  ]
+ },
+ "points": {
+  "FW": [
+   356,
+   402
+  ]
+ },
+ "routes": {
+  "er_gw_in": [
+   {
+    "pt": [
+     585,
+     221
+    ]
+   },
+   {
+    "pt": [
+     553,
+     222
+    ]
+   },
+   {
+    "stop": "er"
+   }
+  ],
+  "vpn_gw_in": [
+   {
+    "pt": [
+     585,
+     380
+    ]
+   },
+   {
+    "pt": [
+     553,
+     380
+    ]
+   },
+   {
+    "stop": "s2s"
+   }
+  ],
+  "p2s_gw_in": [
+   {
+    "pt": [
+     585,
+     522
+    ]
+   },
+   {
+    "pt": [
+     553,
+     522
+    ]
+   },
+   {
+    "stop": "p2s"
+   }
+  ],
+  "er_gw_out": [
+   {
+    "pt": [
+     553,
+     222
+    ]
+   },
+   {
+    "stop": "er"
+   }
+  ],
+  "vpn_gw_out": [
+   {
+    "pt": [
+     553,
+     380
+    ]
+   },
+   {
+    "stop": "s2s"
+   }
+  ],
+  "hq_to_fw": [
+   {
+    "pt": [
+     940,
+     221
+    ]
+   },
+   {
+    "stop": "hq"
+   },
+   {
+    "curve": "HQ_ER"
+   },
+   {
+    "route": "er_gw_in"
+   },
+   {
+    "curve": "C_ER"
+   },
+   {
+    "point": "FW"
+   },
+   {
+    "stop": "fw"
+   }
+  ],
+  "br_to_fw": [
+   {
+    "pt": [
+     937,
+     396
+    ]
+   },
+   {
+    "stop": "br"
+   },
+   {
+    "curve": "S2S_BR",
+    "reverse": true
+   },
+   {
+    "route": "vpn_gw_in"
+   },
+   {
+    "curve": "C_VPN"
+   },
+   {
+    "point": "FW"
+   },
+   {
+    "stop": "fw"
+   }
+  ],
+  "ru_to_fw": [
+   {
+    "pt": [
+     810,
+     713
+    ]
+   },
+   {
+    "stop": "ru"
+   },
+   {
+    "curve": "P2S",
+    "reverse": true
+   },
+   {
+    "route": "p2s_gw_in"
+   },
+   {
+    "curve": "C_P2SFW"
+   },
+   {
+    "point": "FW"
+   },
+   {
+    "stop": "fw"
+   }
+  ],
+  "fw_to_s1": [
+   {
+    "pt": [
+     330,
+     401
+    ]
+   },
+   {
+    "curve": "C_S1",
+    "reverse": true
+   },
+   {
+    "pt": [
+     127,
+     250
+    ]
+   },
+   {
+    "stop": "s1"
+   }
+  ],
+  "fw_to_s2": [
+   {
+    "pt": [
+     329,
+     404
+    ]
+   },
+   {
+    "curve": "C_S2",
+    "reverse": true
+   },
+   {
+    "pt": [
+     127,
+     492
+    ]
+   },
+   {
+    "stop": "s2"
+   }
+  ],
+  "fw_to_vpn_gw": [
+   {
+    "curve": "C_VPN",
+    "reverse": true
+   },
+   {
+    "route": "vpn_gw_out"
+   }
+  ],
+  "fw_to_er_gw": [
+   {
+    "curve": "C_ER",
+    "reverse": true
+   },
+   {
+    "route": "er_gw_out"
+   }
+  ],
+  "out_to_hq": [
+   {
+    "curve": "HQ_ER",
+    "reverse": true
+   },
+   {
+    "pt": [
+     940,
+     221
+    ]
+   },
+   {
+    "stop": "hq"
+   }
+  ],
+  "out_to_br": [
+   {
+    "curve": "S2S_BR"
+   },
+   {
+    "pt": [
+     937,
+     396
+    ]
+   },
+   {
+    "stop": "br"
+   }
+  ],
+  "out_to_aws": [
+   {
+    "curve": "S2S_AWS"
+   },
+   {
+    "pt": [
+     950,
+     588
+    ]
+   },
+   {
+    "stop": "aws"
+   }
+  ]
+ }
+}

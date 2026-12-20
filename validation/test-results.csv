@@ -1,0 +1,34 @@
+id,test,from,to,expected,result,evidence
+B1,Ping,Branch client 10.20.1.4,Spoke 1 VM 10.11.1.4,"Reply, Allow in firewall log",PASS: reply; Allow by allow-branch-to-all,final/34_tests-branch.png
+B2,Ping and curl port 80,Branch client,Spoke 2 app server 10.12.1.4,"Reply, Allow",PASS: ping reply; curl returned HTTP 200 from IIS; Allow by allow-branch-to-all,final/34_tests-branch.png
+B3,Ping,Branch client,AWS EC2 10.30.1.10,"Reply, Allow",PASS: reply; Allow by allow-branch-to-all,final/34_tests-branch.png
+B4,Ping (ExpressRoute window),Branch client,HQ 10.40.0.1,Allow in log even with no reply,Not run: the head office (ExpressRoute) leg was removed,
+H1,Ping from the Equinix Cloud Router (only if it has a ping tool),Equinix Fabric Cloud Router,"Spoke 1, Spoke 2, branch, AWS",Reply or route proof,Not run: the head office (ExpressRoute) leg was removed,
+H2,Read received routes on the Cloud Router (ExpressRoute window),Equinix Fabric Cloud Router,Azure prefixes,"10.10.0.0/22, 10.11.0.0/16, 10.12.0.0/16, branch and AWS prefixes listed",Not run: the head office (ExpressRoute) leg was removed,
+H3,Hub effective routes (ExpressRoute window),Hub,Head office prefix 10.40.0.0/24,Present with the ExpressRoute connection as source if announced,Not run: the head office (ExpressRoute) leg was removed,
+P1,Ping and browse,Remote user laptop,Spoke 2 app server 10.12.1.4,"Reply, Allow",PASS: ping reply and the IIS page loaded in a browser,final/36_tests-remote-user.png; final/41_p2s-iis-browser-test.png
+P2,Ping,Remote user laptop,Branch client 10.20.1.4,"Reply, Allow",PASS after fixing the router NSG outbound rule (before the fix: no reply; after: reply),final/36_tests-remote-user.png; final/13_nsg-router-outbound.png
+P3,Ping (ExpressRoute window),Remote user laptop,HQ 10.40.0.1,Allow in log,Not run: the head office (ExpressRoute) leg was removed,
+D1,Ping,Remote user laptop,Spoke 1 VM 10.11.1.4,"No reply, Deny by rule deny-p2s-spoke1",PASS: timed out; Deny by deny-p2s-spoke1,final/36_tests-remote-user.png; final/45_firewall-log-p2s-summary.png
+D2,Ping,Remote user laptop,AWS EC2 10.30.1.10,"No reply, Deny by rule deny-p2s-aws",PASS: timed out; Deny by deny-p2s-aws,final/36_tests-remote-user.png; final/45_firewall-log-p2s-summary.png
+D3,Ping,Spoke 1 VM,Spoke 2 app server,"No reply, default deny",PASS: 100% loss; Deny rows in the firewall log,final/35_tests-aws-and-spoke.png; final/43_firewall-log-denied.png
+D4,Ping,AWS EC2,Spoke 1 VM,"No reply, default deny",PASS: 100% loss; Deny rows in the firewall log (after allowing ICMP in the Windows firewall on the EC2 server),final/35_tests-aws-and-spoke.png; final/43_firewall-log-denied.png
+D5,Ping,AWS EC2,Branch client,"No reply, default deny",PASS: 100% loss; Deny rows in the firewall log,final/35_tests-aws-and-spoke.png; final/43_firewall-log-denied.png
+D6,Ping,Remote user laptop,Other address in Spoke 2,"No reply, default deny",PASS: timed out; default-deny row (empty rule name) in the firewall log,final/36_tests-remote-user.png; final/45_firewall-log-p2s-summary.png
+N1,IP flow verify (Network Watcher),172.16.100.10,Spoke 2 VM port 80,"Allowed, names the allow rule",Not captured in the evidence set,
+N2,IP flow verify,10.11.1.4,Spoke 2 VM port 80,Denied by priority 4000 rule,Not captured in the evidence set,
+N3,Effective security rules,Spoke 2 VM,-,Allow rules above deny at 4000,Not captured in the evidence set,
+N4,Wrong firewall allow then repeat D1,Remote user laptop,Spoke 1 VM,"Firewall allows, Spoke 1 NSG still blocks; remove wrong rule",Not captured in the evidence set,
+V1,IKE negotiation with the Virtual WAN default IPsec policy,Router (strongSwan defaults),Hub VPN gateway,IKE SA established,FAIL: NO_PROPOSAL_CHOSEN. Hub offered only MODP_1024; strongSwan defaults start at MODP_2048,Router journal 2026-12-17 01:09 to 01:13 UTC (capture tomorrow)
+V2,"Custom IPsec policy (IKE AES256/SHA256/DH14, IPsec AES256/SHA256/PFS14) matched on the router",Router,Hub VPN gateway,Proposal accepted,PASS: selected proposal AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048,Router journal 01:32 UTC (capture tomorrow)
+V3,Mismatched pre-shared key,Router,Hub VPN gateway,AUTH_FAILED,"Seen in both directions after V2. Key replaced on both sides, then V4 passed",Router journal 01:32 UTC (capture tomorrow)
+V4,Both IPsec tunnels and both BGP sessions up,Router,Hub VPN gateway Instance0 and Instance1,2 ESTABLISHED and 2 BGP Established,PASS (2026-12-17 01:54 GMT; 3 prefixes received per neighbor),Screenshots 2026-12-16 175816 and 182036
+V5,Router learns hub and spoke prefixes,Router,Hub,"10.10.0.0/22, 10.11.0.0/16, 10.12.0.0/16 learned",PASS,Screenshots 2026-12-16 175918 and 181126
+V6,Traffic shared over both tunnels (kernel nexthop group),Router,Hub,Next hops via vti41 and vti42,PASS,Screenshot 2026-12-16 181514
+V7,Hub shows branch prefixes in effective routes,Hub,Branch,10.20.0.0/24 and 10.20.1.0/24 present,Not captured in the evidence set,
+V8,Portal connectivity status for site-branch,Hub VPN site list,-,Connected,"OBSERVED: Not connected for 30+ minutes on 2026-12-16 while the tunnels and BGP were up. Connected on 2026-12-17 21:03 GMT, after the tunnels were re-established. Cause of the delay not established",raw/2026-12-16_vpn-site-list-provisioning-succeeded-not-connected.png and raw/2026-12-17_vpn-site-list-connected.png
+V9,Router stop and start: tunnels recover after running branch-vti.sh,Router,Hub,2 ESTABLISHED and BGP up within 5 minutes of the script,"PASS (2026-12-17 20:57 GMT): both tunnels ESTABLISHED and BGP up 30 seconds after the restarts. First attempt failed: script run without root, errors hidden by 2>/dev/null","Router output 2026-12-17 (screenshot to take, IPs blanked)"
+V10,"One tunnel down (ipsec down hub-inst0), then ping continues over the other (after Phase 7)",Branch client,Spoke 2 app server,Pings continue with at most a short gap,,Not run
+F1,Stop the Azure Firewall with routing intent off,PowerShell (Cloud Shell),Firewall,"Deallocated; hub, VPN tunnels and BGP stay up",,Not run
+F2,Stop the firewall with routing intent on (Phase 7),Branch client,Spoke 2 app server,Unverified. Expect private traffic through the hub to stop until the firewall is back,,Not run
+F3,Start the firewall again; record whether its private IP changed and routes recover,PowerShell (Cloud Shell),Firewall,Allocated; routing recovers,,Not run

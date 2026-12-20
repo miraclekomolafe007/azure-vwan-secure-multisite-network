@@ -1,0 +1,51 @@
+file,what it shows,used in
+01_hub-overview.png,Secured virtual hub overview,Medium + GitHub
+01a_topology.png,"Virtual WAN topology: hub, firewall, P2S and S2S gateways, two sites, two spokes (all healthy)",Medium + GitHub
+02_spoke-vnet-connections.png,Spoke VNet connections to the hub,GitHub only
+03_routing-intent.png,Routing intent: all private traffic goes to the firewall,Medium + GitHub
+04_hub-effective-routes.png,Hub effective routes,GitHub only
+05_firewall-overview.png,Azure Firewall overview,GitHub only
+06_firewall-policy-rule-collections.png,Firewall policy rule collections,Medium + GitHub
+07a_firewall-rules-deny.png,Deny rules (priority order),Medium + GitHub
+07b_firewall-rules-allow.png,Allow rules,Medium + GitHub
+08_ip-groups.png,IP groups used by the rules,GitHub only
+09_firewall-diagnostic-setting.png,Firewall logs sent to Log Analytics (LAW-LAB-3),GitHub only
+10_nsg-spoke1.png,NSG on Spoke 1,GitHub only
+11_nsg-spoke2.png,NSG on Spoke 2,GitHub only
+12_nsg-router-inbound.png,Router-VM NSG inbound rules,Medium + GitHub
+13_nsg-router-outbound.png,Router-VM NSG outbound rules (P2S fix),Medium + GitHub
+14_route-table-branch-lan.png,Branch LAN route table (next hop = Router-VM),Medium + GitHub
+15_router-nic-ip-forwarding.png,IP forwarding enabled on the router NIC,GitHub only
+16_branch-endpoint-effective-routes.png,Branch endpoint effective routes,GitHub only
+17_site-branch-link-bgp.png,VPN site: branch link and BGP settings,GitHub only
+18_bgp-dashboard-site-branch.png,BGP dashboard: branch peers connected,Medium + GitHub
+19_bgp-advertised-routes-branch.png,BGP advertised routes to the branch (earlier state),Medium + GitHub
+20_router-routes-from-hub.png,Router-VM: routes learned from the hub,GitHub only
+21_router-bgp-summary-and-p2s-capture.png,"Router-VM: BGP summary, route to the P2S client, ICMP capture",Medium + GitHub
+22_router-route-to-p2s-client.png,Router-VM: ip route get to the P2S client,GitHub only
+23_aws-resource-map.png,AWS VPC resource map,GitHub only
+24_aws-ec2-instance.png,AWS EC2 test server,GitHub only
+25_aws-security-group.png,AWS security group inbound rules,GitHub only
+26_aws-virtual-private-gateway.png,AWS virtual private gateway attached to the VPC,GitHub only
+27_aws-customer-gateway.png,AWS customer gateway,GitHub only
+28_aws-route-table-propagated.png,AWS route table with propagated routes,Medium + GitHub
+29_aws-vpn-tunnels-up.png,AWS VPN tunnels up,Medium + GitHub
+30_aws-tunnel-state.png,AWS tunnel state and BGP routes,GitHub only
+31_site-aws-links.png,VPN site: AWS links,GitHub only
+32_bgp-dashboard-site-aws.png,BGP dashboard: AWS peers,Medium + GitHub
+33_hub-site-to-site-gateway.png,Hub site-to-site gateway: both sites connected,GitHub only
+34_tests-branch.png,Tests from the branch,Medium + GitHub
+35_tests-aws-and-spoke.png,Tests from AWS and Spoke 1 (blocked by design),Medium + GitHub
+36_tests-remote-user.png,Tests from the remote user,Medium + GitHub
+37_p2s-user-vpn-configuration.png,User VPN configuration (Entra ID),GitHub only
+38_p2s-gateway.png,P2S gateway,GitHub only
+39_p2s-client-connected.png,Azure VPN Client connected,Medium + GitHub
+40_p2s-client-ipconfig.png,Client IP from the P2S pool,GitHub only
+41_p2s-iis-browser-test.png,IIS site on Spoke 2 opened from the P2S client,Medium + GitHub
+42_firewall-log-branch-allowed.png,Firewall log: branch traffic allowed,GitHub only
+43_firewall-log-denied.png,Firewall log: denied traffic,GitHub only
+44_firewall-log-p2s-rows.png,Firewall log: P2S rows,Medium + GitHub
+45_firewall-log-p2s-summary.png,Firewall log: P2S summary by rule,Medium + GitHub
+46_rg-lab3-hub-resources.png,RG-LAB3-HUB resources (gateway names covered),Medium + GitHub
+47_rg-lab3-edge-resources-vms.png,RG-LAB3-EDGE VMs / VNets / NSGs,Medium + GitHub
+48_rg-lab3-edge-resources-other.png,RG-LAB3-EDGE IP groups / public IPs / workspace,Medium + GitHub
