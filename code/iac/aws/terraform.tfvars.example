@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and fill in. Never commit terraform.tfvars.
+aws_region                = "eu-north-1"
+hub_vpn_gateway_public_ip = "203.0.113.10"
+admin_source_ip           = "203.0.113.5"
+key_pair_name             = "your-key-pair"
+ami_id                    = "ami-0123456789abcdef0"
+# Pre-shared keys: pass at run time, for example
+#   export TF_VAR_tunnel1_preshared_key=... TF_VAR_tunnel2_preshared_key=...
