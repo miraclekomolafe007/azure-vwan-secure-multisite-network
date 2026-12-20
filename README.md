@@ -162,6 +162,15 @@ Start at the [document register](docs/README.md). It holds the charter, high-lev
 
 ## Cost
 
-Total Azure cost: [fill after teardown]. The hub, gateways and firewall bill by the hour. Pre-shared keys, tenant IDs and public IPs are not in this repo.
+The hub, gateways and firewall bill by the hour, so I tore the lab down after testing.
+
+| Cloud | Figure on 2026-12-20 | What it covers |
+| --- | --- | --- |
+| Azure | GBP 71.59 charged so far this month, GBP 80.91 of credit left | The whole December billing period, not only Lab 3 |
+| AWS | USD 9.36 month to date | The whole month, mostly EC2 compute |
+
+The biggest Azure lines were the Virtual WAN site-to-site VPN scale units (GBP 22.63), the Virtual WAN hub (GBP 14.14) and Azure Firewall (GBP 12.69). The figure for Lab 3 alone will be added after the final cost check, because billing data lags by up to a day.
+
+Pre-shared keys, tenant IDs and public IPs are not in this repo.
 
 Article: [link after publishing]
