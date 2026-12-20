@@ -2,6 +2,8 @@
 
 *One Azure Virtual WAN secured hub joins a branch office, AWS and a remote user, and one Azure Firewall policy decides who can reach what.*
 
+**Read the step-by-step walkthrough on Medium:** [BGP, Site-to-Site and Point-to-Site VPN and routing intent: connect a branch office, AWS and a remote user](https://medium.com/@miraclekomolafe007/bgp-site-to-site-and-point-to-site-vpn-and-routing-intent-connect-a-branch-office-aws-and-a-f145bd667030)
+
 How do you let a branch office, a cloud network and a remote worker reach the apps they need, and nothing more, without running a separate firewall at every site?
 
 This lab answers with one Azure Virtual WAN hub and Azure Firewall at its centre. A branch router (strongSwan and FRR), an AWS network (Site-to-Site VPN with BGP) and a remote user (Microsoft Entra ID) all connect to the hub. Routing intent sends every private flow through the firewall, and one policy decides who can reach what. Tests and firewall logs prove it: the branch reaches both spokes and AWS, the remote user reaches only one web server and the branch, and everything else is denied by default.
