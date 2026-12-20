@@ -173,4 +173,4 @@ The biggest Azure lines were the Virtual WAN site-to-site VPN scale units (GBP 2
 
 Pre-shared keys, tenant IDs and public IPs are not in this repo.
 
-Article: [link after publishing]
+Article: [step-by-step walkthrough on Medium](https://medium.com/@miraclekomolafe007/bgp-site-to-site-and-point-to-site-vpn-and-routing-intent-connect-a-branch-office-aws-and-a-f145bd667030)
