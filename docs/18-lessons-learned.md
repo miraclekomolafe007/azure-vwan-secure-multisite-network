@@ -5,10 +5,10 @@
 | Field | Value |
 | --- | --- |
 | Document ID | LAB3-PMO-004 |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft (SC-8 to SC-10 and sections 2 to 4 are completed after teardown) |
 | Owner (role) | Project manager (acting) |
-| Last updated | 2026-12-13 |
+| Last updated | 2026-12-21 |
 | Classification | Public. Fictional scenario (Harborline Health Alliance) built for a portfolio |
 | Related | LAB3-PMO-001, LAB3-AB-001, LAB3-TST-001 |
 
@@ -78,6 +78,26 @@ Draft entries from the Phase 6 build (2026-12-19). The full list is completed af
 
 _record_ (start from the list in [LAB3-NET-002](07-routing-and-resilience-design.md) section 6)
 
+### 8.1 Firewall choice: Azure Firewall is not the only option
+
+I used Azure Firewall in the hub. In a real project the firewall may be set by what the company already runs, so I checked what Virtual WAN supports (Microsoft documentation, December 2026). Routing intent can send traffic to a firewall other than Azure Firewall.
+
+| Option | How it fits the hub | Replaces Azure Firewall? |
+| --- | --- | --- |
+| Fortinet FortiGate | Firewall NVA inside the hub, next hop for routing intent | Yes |
+| Check Point CloudGuard | Firewall NVA inside the hub, next hop for routing intent | Yes |
+| Palo Alto Cloud NGFW | Palo Alto's managed (SaaS) firewall, next hop for routing intent | Yes |
+| Zscaler, iboss | Security partner provider through Azure Firewall Manager | No. Internet-bound traffic only, so branch-to-spoke traffic still needs another firewall |
+
+Notes:
+
+- A self-managed Palo Alto VM-Series is not an integrated hub option in the sources I found. It would sit in a spoke network and use user-defined routes.
+- When routing intent points at a firewall NVA or SaaS firewall, put any SD-WAN appliance in a different hub.
+- One Microsoft page lists Cisco FTDv as an integrated firewall, but the routing intent page names only Check Point and Fortinet. Check the current documentation before relying on Cisco.
+- I did not build or test any of these. The rules in this lab are Azure Firewall policy and would need to be rebuilt in the other vendor's policy format.
+
+Sources: [Third-party integrations with Virtual WAN Hub](https://learn.microsoft.com/en-us/azure/virtual-wan/third-party-integrations), [Routing intent and routing policies](https://learn.microsoft.com/azure/virtual-wan/how-to-routing-policies), [Security partner providers](https://learn.microsoft.com/azure/firewall-manager/trusted-security-partners).
+
 ## 9. Follow-up work
 
 | Item | Notes |
@@ -92,3 +112,4 @@ _record_ (start from the list in [LAB3-NET-002](07-routing-and-resilience-design
 | 0.1 | 2026-12-08 | Template created before the build |
 | 0.2 | 2026-12-12 | Success criterion SC-9 reworded for the credit-based budget |
 | 0.3 | 2026-12-13 | Project renamed from Lab 3.1 to Lab 3: document IDs and resource names updated |
+| 0.4 | 2026-12-21 | Added section 8.1, firewall choice |
