@@ -4,6 +4,8 @@
 
 **Read the step-by-step walkthrough on Medium:** [BGP, Site-to-Site and Point-to-Site VPN and routing intent: connect a branch office, AWS and a remote user](https://medium.com/@miraclekomolafe007/bgp-site-to-site-and-point-to-site-vpn-and-routing-intent-connect-a-branch-office-aws-and-a-f145bd667030)
 
+**Watch the demo on YouTube:** [Multi-Networks, One Firewall: Azure Virtual WAN with S2S + P2S VPN, BGP and AWS](https://youtu.be/RUVVmOdXdyk)
+
 How do you let a branch office, a cloud network and a remote worker reach the apps they need, and nothing more, without running a separate firewall at every site?
 
 This lab answers with one Azure Virtual WAN hub and Azure Firewall at its centre. A branch router (strongSwan and FRR), an AWS network (Site-to-Site VPN with BGP) and a remote user (Microsoft Entra ID) all connect to the hub. Routing intent sends every private flow through the firewall, and one policy decides who can reach what. Tests and firewall logs prove it: the branch reaches both spokes and AWS, the remote user reaches only one web server and the branch, and everything else is denied by default.
@@ -174,3 +176,5 @@ The biggest Azure lines were the Virtual WAN site-to-site VPN scale units (GBP 2
 Pre-shared keys, tenant IDs and public IPs are not in this repo.
 
 Article: [step-by-step walkthrough on Medium](https://medium.com/@miraclekomolafe007/bgp-site-to-site-and-point-to-site-vpn-and-routing-intent-connect-a-branch-office-aws-and-a-f145bd667030)
+
+Video: [demo on YouTube](https://youtu.be/RUVVmOdXdyk)
