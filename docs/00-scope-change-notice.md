@@ -10,7 +10,7 @@
 
 ## What changed
 
-The design included a head office (HQ) connected over ExpressRoute with an Equinix Fabric Cloud Router. During the build the ExpressRoute circuit did not come up because of a bandwidth mismatch, and the head office leg was removed and deleted.
+The design included a head office (HQ) connected over ExpressRoute with an Equinix Fabric Cloud Router. During the build the ExpressRoute circuit did not come up. Equinix first reported a bandwidth mismatch. After the Azure side was matched to the 200 Mbps Cloud Router, the connection still did not work because of complications with the account. The head office leg was removed and deleted. See ADR-015 for the full story.
 
 ## What was built and tested
 

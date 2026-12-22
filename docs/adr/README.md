@@ -34,3 +34,4 @@ One file per decision. A record is never deleted. When a decision changes, set t
 | 0.2 | 2026-12-12 | ADR-004 rewritten for Equinix; ADR-012 to ADR-014 added |
 | 0.3 | 2026-12-13 | Project renamed from Lab 3.1 to Lab 3: document IDs and resource names updated |
 | 0.4 | 2026-12-20 | ADR-015 added; ADR-004 and ADR-012 superseded |
+| 0.5 | 2026-12-22 | ADR-015 updated with the full ExpressRoute story and screenshots |

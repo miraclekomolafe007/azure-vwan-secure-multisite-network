@@ -75,7 +75,7 @@ Completed during and after the build. Replace every _record_ with the actual val
 
 | # | Date | Deviation | Reason | Document updated |
 | --- | --- | --- | --- | --- |
-| 1 | 2026-12 | Head office over ExpressRoute removed | Circuit failed on a bandwidth mismatch | ADR-015, scope change notice |
+| 1 | 2026-12 | Head office over ExpressRoute removed | Circuit failed: bandwidth mismatch first, then account complications after the bandwidth was matched | ADR-015, scope change notice |
 | 2 | 2026-12-17 | Custom IPsec policy on the branch site (IKE AES256/SHA256/DH14, IPsec AES256/SHA256/PFS14) | Hub default offered only MODP_1024; strongSwan rejected it | Test V1 and V2 |
 | 3 | 2026-12-19 | Outbound NSG rule on the router for the P2S pool to the branch LAN | Remote user pings to the branch got no reply until it was added | Test P2 |
 | 4 | 2026-12-19 | ICMP allowed in the Windows firewall on the AWS EC2 server | Needed to test pings to it | Test D4 |
