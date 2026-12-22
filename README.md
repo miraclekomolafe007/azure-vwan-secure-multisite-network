@@ -1,6 +1,6 @@
 # Multi-Networks - One Firewall: Hybrid Connectivity with a Secured Azure VWAN, S2S + P2S VPN, BGP and Routing Intent
 
-*One Azure Virtual WAN secured hub joins a branch office, AWS and a remote user, and one Azure Firewall policy decides who can reach what.*
+*One Azure Virtual WAN secured hub connects an Head Quarter, branch office, AWS cloud infrastructure and a remote user, and one Azure Firewall policy decides who can reach what.*
 
 **Read the step-by-step walkthrough on Medium:** [BGP, Site-to-Site and Point-to-Site VPN and routing intent: connect a branch office, AWS and a remote user](https://medium.com/@miraclekomolafe007/bgp-site-to-site-and-point-to-site-vpn-and-routing-intent-connect-a-branch-office-aws-and-a-f145bd667030)
 
