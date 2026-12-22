@@ -3,14 +3,14 @@
 | Field | Value |
 | --- | --- |
 | Document ID | LAB3-SCN-001 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Status | Final |
-| Last updated | 2026-12-20 |
+| Last updated | 2026-12-22 |
 | Related | ADR-015, LAB3-AB-001 |
 
 ## What changed
 
-The design included a head office (HQ) connected over ExpressRoute with an Equinix Fabric Cloud Router. During the build the ExpressRoute circuit did not come up. Equinix first reported a bandwidth mismatch. After the Azure side was matched to the 200 Mbps Cloud Router, the connection still did not work because of complications with the account. The head office leg was removed and deleted. See ADR-015 for the full story.
+The design included a head office (HQ) connected over ExpressRoute with an Equinix Fabric Cloud Router. During the build the ExpressRoute circuit did not come up. Equinix first reported a bandwidth mismatch because the circuit was sized at 50 Mbps. After the circuit and gateway were upgraded to 200 Mbps to match the Cloud Router, the connection still did not work because of an issue with the Marketplace subscription. The head office leg was removed and deleted. See ADR-015 for the full story.
 
 ## What was built and tested
 

@@ -146,7 +146,7 @@ IPsec policy on both sites: IKE AES256, SHA256, DH group 14; IPsec AES256, SHA25
 
 ## Known issues and scope
 
-- **Head office not included.** The design had a head office over ExpressRoute with an Equinix Cloud Router. The circuit first failed on a bandwidth mismatch. After the bandwidth was matched, it still did not work because of account complications, so the leg was removed. It is not tested. See [scope change notice](docs/00-scope-change-notice.md) and [ADR-015](docs/adr/ADR-015-head-office-expressroute-removed.md). The design documents keep it as the design baseline.
+- **Head office not included.** The design had a head office over ExpressRoute with an Equinix Cloud Router. The circuit first failed on a bandwidth mismatch. After the bandwidth was matched, it still did not work because of a Marketplace subscription issue, so the leg was removed. It is not tested. See [scope change notice](docs/00-scope-change-notice.md) and [ADR-015](docs/adr/ADR-015-head-office-expressroute-removed.md). The design documents keep it as the design baseline.
 - **AWS BGP dashboard.** One hub gateway instance shows Connected and the other still shows Connecting. Both AWS tunnels show Up. The cause was not found. All AWS tests passed.
 - The branch is a router in an Azure VM, and the remote user is one test account.
 
